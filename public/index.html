@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./css/styles.css">
+  <title>Catálogo peliculas</title>
+</head>
+<body>
+  <div class="container">
+     <h1>Bienvenido a MovieFlix</h1>
+     <p>Encuentra tus peliculas y series favoritas</p> 
+     <section id="catalogo">
+        <h1>Catálogo Peliculas</h1>
+        <button id="btnMovies">Lista de Películas</button>
+        <button id="btnSeries">Lista de Series</button>
+      </section>
+      <section id="list">
+
+        <h2>Películas</h2>
+        <ul id="moviesList"></ul>
+
+        <h2>Series</h2>
+        <ul id="seriesList"></ul>
+      </section>
+    
+      <section id="movies">
+    <h3>Agregar Película</h3>
+    <input class="movieName" placeholder="Nombre">
+    <input class="movieDirector" placeholder="Director">
+    <input class="movieYear" placeholder="Año">
+    <button id="addMovie">Agregar nueva Película</button>
+      </section>
+  
+      <section id="series">
+        <h3>Agregar Serie</h3>
+        <input class="seriesName" placeholder="Nombre">
+        <input class="seriesYear" placeholder="Año">
+        <input class="seriesSeasons" placeholder="Temporadas" >
+        <button id="addSeries">Agregar nueva Serie</button>
+      </section>
+<footer>
+   <p>© Proyecto Estudiantil Fernanda Álvarez</p>
+</footer>
+
+</div>
+<script>
+const API = 'http://localhost:3000/catalogo';
+
+// Función para mostrar lista
+function showList(tipo, listaId) {
+  fetch(`${API}?tipo=${tipo}`)
+    .then(res => res.json())
+    .then(data => {
+      const ul = document.getElementById(listaId);
+      ul.innerHTML = '';
+      data.forEach(item => {
+        const li = document.createElement('li');
+        if(tipo==='movie')
+          li.textContent = `${item.nombre} - ${item.director} (${item.año})`;
+        else
+          li.textContent = `${item.nombre} (${item.año}) - ${item.temporadas} temporadas`;
+        ul.appendChild(li);
+      });
+    });
+}
+
+// Botones mostrar listas
+document.getElementById('btnMovies').addEventListener('click', () => showList('movie','moviesList'));
+document.getElementById('btnSeries').addEventListener('click', () => showList('series','seriesList'));
+
+// Agregar nueva película
+document.getElementById('addMovie').addEventListener('click', () => {
+ 
+   const nombre = document.querySelector('.movieName').value.trim();
+   const director = document.querySelector('.movieDirector').value.trim();
+   const año = document.querySelector('.movieYear').value.trim();
+  
+    if (!nombre || !director || !año) {
+    alert('Completa todos los campos');
+    return;
+  }
+
+    const data = { nombre, director, año };
+
+  fetch(`${API}?tipo=movie`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)})
+    .then(res => res.json())
+    .then(() => showList('movie','moviesList'));
+
+     // limpiar inputs
+    document.querySelector('.movieName').value = '';
+    document.querySelector('.movieDirector').value = '';
+    document.querySelector('.movieYear').value = '';
+});
+
+
+// Agregar nueva serie
+document.getElementById('addSeries').addEventListener('click', () => {
+  const nombre = document.querySelector('.seriesName').value.trim();
+  const año = document.querySelector('.seriesYear').value.trim();
+  const temporadas = document.querySelector('.seriesSeasons').value.trim();
+
+  if (!nombre || !año || !temporadas) {
+    alert('Completa todos los campos');
+    return;
+  }
+
+  const data = { nombre, año, temporadas };
+
+  fetch(`${API}?tipo=series`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(() => {
+    showList('series','seriesList');
+
+    // limpiar inputs
+    document.querySelector('.seriesName').value = '';
+    document.querySelector('.seriesYear').value = '';
+    document.querySelector('.seriesSeasons').value = '';
+  });
+});
+</script>
+</body>
+</html>

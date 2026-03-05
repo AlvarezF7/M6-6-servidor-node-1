@@ -1,0 +1,149 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: rgb(3, 5, 102); 
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1rem;
+  gap: 20px;
+  color: #20e1e7; 
+}
+
+/* CONTENEDOR */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* TITULOS */
+h1, h2, h3 {
+  color: #27d0ee;
+}
+h1, p {
+  text-align: center;
+}
+
+/* CATALOGO */
+#catalogo {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* LISTAS */
+#list ul {
+  list-style: none; 
+  margin-top: 10px;
+}
+
+#list li {
+  background-color: rgba(50, 127, 199, 0.822);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  color: rgb(121, 227, 235);
+  transition: 0.3s;
+  border: 1px solid #7df8ffe1;
+}
+
+#list li:hover {
+  background-color: rgba(55, 103, 175, 0.658);
+}
+
+/* FORMULARIOS */
+#movies,
+#series {
+  display: flex;
+  flex-direction: row;
+  padding: 0.5rem;
+  gap: 15px;
+}
+
+/* INPUTS */
+input {
+  padding: 8px;
+  width: 200px;
+  border-radius: 6px;
+  background-color: rgba(50, 127, 199, 0.822);
+  border: 1px solid #7df8fff5;
+  color: rgb(163, 238, 243);
+  outline: none;
+}
+input::placeholder {
+  color: rgba(164, 255, 255, 0.945);
+  opacity: 1; /* cambia color mensaje del placeholder */
+}
+
+/* BOTONES */
+button {
+  width: 200px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid #7df9ffec;
+  background: transparent;
+  color: #7df9ff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  box-shadow: 
+    0 0 10px #7df9ff,
+    0 0 20px #7df9ff;
+  transform: scale(1.05);
+}
+
+footer {
+  margin-top: 20px;
+  text-align: center;
+  padding: 10px;
+  font-style: italic;
+  font-size: medium;
+  background-color: rrgba(38, 193, 204, 0.651)
+}
+
+/* MEDIA QUERIES PARA PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  #catalogo {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  #movies,
+  #series {
+    flex-direction: column;
+  }
+
+  input,
+  button {
+    width: 100%; /* que ocupen todo el ancho disponible */
+    max-width: none;
+  }
+
+  /* Centrar texto en títulos para móviles */
+  h1, h2, h3, p {
+    text-align: center;
+  }
+
+  /* Ajustar listas para que no queden muy anchas */
+  #list {
+    padding: 0 10px;
+  }
+}
